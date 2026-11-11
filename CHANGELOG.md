@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
 - 继续添加保留已有草稿；相同来源与访问方式跳过重复解析。批量支持勾选、全选、移除与撤销、单项解析重试；取消保留已经完成解析的项目。
 - 提交前展示可添加数量及画质、分 P、目录问题，仅提交所选可用项目。批量规格修改不再写回全局偏好，共用规格动作收至“更多”。
 - 使用页面内反馈，入队后才出现任务入口；诊断日志按需打开。新增离线 parse.inspect 方法，IPC v2、任务数据库与下载机制保持兼容。
-- 首次正式分发中文图形自解压 EXE，包含此前 3.9 候选的工具固定、负载清单、实际解压、SBOM 与校验和验证；只提供 EXE 应用包。本地验证、正式发布检查与待人工项目见 docs/validation/v3.10.md。
+- 首次正式分发中文图形自解压 EXE，包含此前 3.9 候选的工具固定、负载清单、实际解压、SBOM 与校验和验证；只提供 EXE 应用包。
 
 ## [3.9] - Candidate
 
@@ -112,7 +112,7 @@ All notable changes to this project will be documented in this file.
 
 - #12：NAV 验证保留 Cookie 作用域，在请求发送前及响应处理时限制官方 HTTPS 端点，拒绝重定向和异常来源；保留登录态验证、失败分类与 DPAPI 原子提交。
 - #13：统一所有生产 yt-dlp 实例的 FFmpeg 位置及上下文，覆盖解析、预检、MP4/MP3、ffprobe 和库内部无下载器参数的探测回退；没有可用 FFmpeg 时继续支持解析。
-- 增加真实 Requests 内存传输和锁定版 yt-dlp 子进程边界回归；同步 2.7 版本与发布说明。实际验收进度见 `docs/validation/v2.7.md`，不包含 #14—#19。
+- 增加真实 Requests 内存传输和锁定版 yt-dlp 子进程边界回归；同步 2.7 版本与发布说明。本版不包含 #14—#19。
 
 ## [2.6] - 2026-09-04
 
@@ -122,7 +122,7 @@ All notable changes to this project will be documented in this file.
 - 下载期间锁定链接输入；区分下载任务与账号/诊断任务，合并转码显示准确阶段，取消请求仅提交一次。
 - 按真实登录状态显示账号操作；设置草稿跨页保留，外观即时预览，保存失败恢复已保存外观并保留草稿。
 - 单文件结果直接显示文件名，多文件按文件名选择；保留完整路径、逐 P 详情与失败重试，无文件时隐藏空选择器。
-- 更新前后端、程序集和发行工作流版本至 2.6；补充前端状态回归、原生窗口截图与最小尺寸验证。详见 `docs/validation/v2.6.md`。
+- 更新前后端、程序集和发行工作流版本至 2.6；补充前端状态回归、原生窗口截图与最小尺寸验证。
 
 ## [2.5] - 2026-09-04
 
@@ -132,7 +132,7 @@ All notable changes to this project will be documented in this file.
 - Python 下载、登录与诊断逻辑通过无 Qt 的 services/backend 提供 IPC v1；移除 PySide6 UI、QThread/Signal glue 与 Qt 依赖。
 - 任务快照、失败重试、扫码刷新代次、取消及关闭等待由后端统一管理，前端采用应用级状态与独立 ViewModel。
 - 分发改为自包含 Windows x64 目录 ZIP，联合审计 WinUI 与 Python 文件，SBOM 包含 NuGet、Python、.NET 运行时和实际文件摘要。
-- 原生运行、协议回归、依赖审计与外部验收范围记录在 `docs/validation/v2.5.md`，发行资产从干净的标签提交构建。
+- 发行资产从干净的标签提交构建。
 
 ## 2.4 — Windows 风格界面重写（未发布的前序候选）
 

@@ -51,7 +51,7 @@ Download the latest stable release from [GitHub Releases](https://github.com/Qrz
 
 This version provides an EXE application package, plus an SBOM and SHA-256 checksums.
 
-**v3.10** provides one-time portable extraction. Open the outer EXE, choose a directory, extract, then run the application inside the resulting folder. See the [release notes](./docs/releases/v3.10.md) and [validation record](./docs/validation/v3.10.md). The 3.10 asset names are:
+**v3.10** provides one-time portable extraction. Open the outer EXE, choose a directory, extract, then run the application inside the resulting folder. See the [release notes](./docs/releases/v3.10.md). The 3.10 asset names are:
 
 | File                              | Purpose                                 |
 | --------------------------------- | --------------------------------------- |
@@ -122,7 +122,7 @@ On supported Windows 11 systems, the application can use native Windows effects 
 * Explicit restart recovery, generation-bound credentials, coordinated output paths, conservative disk reservations, and serialized FFmpeg processing across instances.
 * Removing records preserves files. Intermediate media remains in the output directory's `.bili-tasks` folder for continuation. Tasks never resume network activity automatically on launch.
 
-See the [v3.0 release notes](./docs/releases/v3.0.md) and [validation record](./docs/validation/v3.0.md).
+See the [v3.0 release notes](./docs/releases/v3.0.md).
 
 <a id="features"></a>
 
@@ -438,13 +438,11 @@ from the application directory. It does not search the system `PATH` for an arbi
 | Document                                                | Contents                                             |
 | ------------------------------------------------------- | ---------------------------------------------------- |
 | [v3.10 Release Notes](./docs/releases/v3.10.md)           | Current release changes                              |
-| [v3.10 Validation](./docs/validation/v3.10.md)            | Validation record for the current release            |
 | [WinUI Architecture](./docs/architecture/v2.5-winui.md) | Native Windows architecture and migration boundary   |
 | [IPC v1](./docs/architecture/ipc-v1.md)                 | WinUI ↔ Python protocol                              |
 | [Security Policy](./SECURITY.md)                        | Credentials, sensitive data, vulnerability reporting |
 | [Disclaimer](./DISCLAIMER.md)                           | Lawful-use and platform boundaries                   |
 | [Release Checklist](./RELEASE_CHECKLIST.md)             | Formal release checks                                |
-| [Maintainer Notes](./MAINTAINER_NOTES.md)               | Development and release maintenance                  |
 | [Third-party Notices](./THIRD_PARTY_NOTICES.md)         | Third-party components and licenses                  |
 
 <a id="development"></a>

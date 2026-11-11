@@ -34,7 +34,7 @@
 
 ## 📦 下载与使用
 
-**v3.10** 提供便携自解压包：选择目录、解压，再运行解出的应用。无需安装，也不会每次启动都重复解压。见 [3.10 发布说明](./docs/releases/v3.10.md) 和 [验证记录](./docs/validation/v3.10.md)。
+**v3.10** 提供便携自解压包：选择目录、解压，再运行解出的应用。无需安装，也不会每次启动都重复解压。见 [3.10 发布说明](./docs/releases/v3.10.md)。
 
 Windows x64 正式版本请从 [GitHub Releases](https://github.com/Qrzzzz/bili-downloader/releases/latest) 获取，以 Release 的版本号为准。3.10 使用以下资产名称：
 
@@ -174,7 +174,7 @@ dotnet run --project BiliDownloader.WinUI.Tests
 
 当前源码构建输出为 `dist\BiliDownloader.v3.10.win-x64\` 与同名自解压 EXE；未提交构建会保留 dirty 标记。`build.ps1` 重新创建 `build\.venv`，使用哈希锁与 NuGet locked restore。`python -m app.main` 是兼容后端入口，UI 入口已迁移至 WinUI 工程。
 
-PR/main CI 执行 Python 回归、WinUI 编译和 C# 管道测试，纯 Markdown 变更跳过。正式打包集中在 Release，校验前后端版本、原生启动、包内容及联合 SBOM，再生成摘要和来源证明。真实扫码、下载、DPI、读屏和窗口交互的外部验收单独记录。详见 [发布检查清单](./RELEASE_CHECKLIST.md) 与 [维护者说明](./MAINTAINER_NOTES.md)。
+PR/main CI 执行 Python 回归、WinUI 编译和 C# 管道测试，纯 Markdown 变更跳过。正式打包集中在 Release，校验前后端版本、原生启动、包内容及联合 SBOM，再生成摘要和来源证明。真实扫码、下载、DPI、读屏和窗口交互的外部验收单独记录。详见 [发布检查清单](./RELEASE_CHECKLIST.md)。
 
 </details>
 
