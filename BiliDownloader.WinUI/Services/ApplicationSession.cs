@@ -27,6 +27,8 @@ public sealed class ApplicationSession : ViewModelBase
     private string? operationId;
     private readonly SemaphoreSlim settingsGate = new(1, 1);
     public event Action<string>? ThemeRequested;
+    public event Action? SettingsRequested;
+    public void ShowSettings() => SettingsRequested?.Invoke();
     public event Action? TasksRequested;
     public void ShowTasks() => TasksRequested?.Invoke();
 

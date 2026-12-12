@@ -38,6 +38,8 @@ public sealed class TaskRow(DownloadTask task, ApplicationSession session) : Vie
     public Visibility ProgressVisibility => Active ? Visibility.Visible : Visibility.Collapsed;
     public bool Indeterminate => Value.State != "downloading" || Value.Progress?.OverallPercent is null;
     public double Percent => Math.Clamp(Value.Progress?.OverallPercent ?? 0, 0, 100);
+    public string StateGlyph => Active ? "\uE896" : NeedsAttention ? "\uE7BA"
+        : Value.State == "completed" ? "\uE73E" : "\uE823";
     public string StateText => (Value.Foreign ? "其他窗口 · " : "") + (Value.State switch
     {
         "queued" => "等待下载", "preparing" => "正在准备", "downloading" => "正在下载",
@@ -94,6 +96,7 @@ public sealed class TasksViewModel(ApplicationSession session) : ViewModelBase
     private int filterIndex;
     public int FilterIndex { get => filterIndex; set { if (Set(ref filterIndex, value)) Refilter(); } }
     public bool Paused { get; private set; }
+    public string PauseGlyph => Paused ? "\uE768" : "\uE769";
     public string PauseText => Paused ? "继续队列" : "暂停队列";
     public bool CanManage => session.Connected && !session.Closing;
     public bool CanClearCompleted => CanManage && rows.Values.Any(r => r.Value.State == "completed" && r.CanRemove);

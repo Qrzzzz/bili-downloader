@@ -8,9 +8,18 @@ namespace BiliDownloader.WinUI.Views;
 public sealed partial class TasksPage : Page
 {
     private TasksViewModel Model => App.Session.Tasks;
-    public TasksPage() { InitializeComponent(); DataContext = Model; }
+    public TasksPage()
+    {
+        InitializeComponent();
+        DataContext = Model;
+        TaskFilter.SelectedItem = TaskFilter.Items[Model.FilterIndex];
+    }
     private async void Page_Loaded(object sender, RoutedEventArgs e) => await App.Session.ExecuteAsync(Model.ReloadAsync);
-    private void Page_Unloaded(object sender, RoutedEventArgs e) { }
+    private void Filter_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+    {
+        if (sender.SelectedItem is { } selected && DataContext is TasksViewModel tasks)
+            tasks.FilterIndex = sender.Items.IndexOf(selected);
+    }
     private async void Pause_Click(object sender, RoutedEventArgs e) => await App.Session.ExecuteAsync(Model.TogglePauseAsync);
     private async void Clear_Click(object sender, RoutedEventArgs e) => await App.Session.ExecuteAsync(Model.ClearCompletedAsync);
     private Task Act(object sender, string action, bool reauthorize = false) => App.Session.ExecuteAsync(() => Model.ActAsync((TaskRow)((FrameworkElement)sender).DataContext, action, reauthorize));

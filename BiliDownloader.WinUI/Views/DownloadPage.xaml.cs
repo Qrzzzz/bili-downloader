@@ -76,6 +76,12 @@ public sealed partial class DownloadPage : Page
         Model.SaveBatchDraft();
         Model.Refresh();
     }
+    private void Paste_Click(object sender, RoutedEventArgs e)
+    {
+        InputBox.Focus(FocusState.Programmatic);
+        InputBox.PasteFromClipboard();
+    }
+    private void Preferences_Click(object sender, RoutedEventArgs e) => App.Session.ShowSettings();
     private async void Parse_Click(object sender, RoutedEventArgs e) => await App.Session.ExecuteAsync(Model.ParseBatchAsync);
     private async void Input_KeyDown(object sender, KeyRoutedEventArgs e)
     {

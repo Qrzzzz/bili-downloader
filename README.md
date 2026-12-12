@@ -2,7 +2,7 @@
 
 # 📺 Bili Downloader Lite
 
-**3.10**：整理添加下载页，统一链接解析，支持保留配置继续添加、批量勾选、移除撤销与单项重试；提供中文自解压 EXE。见 [3.10 发布说明](./docs/releases/v3.10.md)。
+**3.11** 更新原生 Fluent 界面，新增粘贴按钮、下载偏好预览和任务筛选栏，优化小窗口操作。见 [3.11 发布说明](./docs/releases/v3.11.md)。
 
 ### 简洁、原生的 Bilibili 视频解析与下载工具
 
@@ -11,7 +11,7 @@
 <p>
   <strong>导航</strong><br/>
   <a href="https://github.com/Qrzzzz/bili-downloader/releases/latest">下载最新版</a> ·
-  <a href="./docs/releases/v3.10.md">v3.10 发布说明</a> ·
+  <a href="./docs/releases/v3.11.md">v3.11 发布说明</a> ·
   <a href="#主要功能">主要功能</a> ·
   <a href="#从源码运行">从源码运行</a> ·
   <a href="./SECURITY.md">安全策略</a> ·
@@ -34,17 +34,17 @@
 
 ## 📦 下载与使用
 
-**v3.10** 提供便携自解压包：选择目录、解压，再运行解出的应用。无需安装，也不会每次启动都重复解压。见 [3.10 发布说明](./docs/releases/v3.10.md)。
+**v3.11** 提供便携自解压包：选择目录、解压，再运行解出的应用。无需安装，也不会每次启动都重复解压。见 [3.11 发布说明](./docs/releases/v3.11.md)。
 
-Windows x64 正式版本请从 [GitHub Releases](https://github.com/Qrzzzz/bili-downloader/releases/latest) 获取，以 Release 的版本号为准。3.10 使用以下资产名称：
+Windows x64 正式版本请从 [GitHub Releases](https://github.com/Qrzzzz/bili-downloader/releases/latest) 获取，以 Release 的版本号为准。3.11 使用以下资产名称：
 
 本版只提供 EXE 应用包，另附 SBOM 与 SHA-256 校验文件。
 
-* 推荐自解压包：`BiliDownloader.v3.10.win-x64.exe`
-* 软件物料清单：`BiliDownloader.v3.10.sbom.json`
+* 推荐自解压包：`BiliDownloader.v3.11.win-x64.exe`
+* 软件物料清单：`BiliDownloader.v3.11.sbom.json`
 * 校验文件：`SHA256SUMS`
 
-双击外层 `BiliDownloader.v3.10.win-x64.exe`，在中文窗口选择目录并点击“解压”，再打开生成的 `BiliDownloader.v3.10.win-x64` 文件夹，运行其中的 `BiliDownloader.v3.10.exe`。外层 EXE 只负责解压，不会自动启动应用；以后直接运行文件夹中的程序即可。
+双击外层 `BiliDownloader.v3.11.win-x64.exe`，在中文窗口选择目录并点击“解压”，再打开生成的 `BiliDownloader.v3.11.win-x64` 文件夹，运行其中的 `BiliDownloader.v3.11.exe`。外层 EXE 只负责解压，不会自动启动应用；以后直接运行文件夹中的程序即可。
 
 请优先解压到新的可写目录，避免覆盖正在使用的程序。更新版本时保留旧目录，确认新版本可用后再自行处理；用户提供的 FFmpeg 不会自动从旧目录复制。取消或解压失败可能留下部分文件，应换用空目录重新解压，不要运行未完整解出的文件。配置、凭据和任务记录仍使用原有用户数据目录，下载文件也不会被解压器修改。
 
@@ -57,7 +57,7 @@ Windows x64 正式版本请从 [GitHub Releases](https://github.com/Qrzzzz/bili-
 
 ### 基本流程
 
-1. 运行完整解压目录中的 `BiliDownloader.v3.10.exe`。
+1. 运行完整解压目录中的 `BiliDownloader.v3.11.exe`。
 2. 在“添加下载”粘贴链接、BV/av 号或分享文本，点击“解析链接”。自动识别一个或多个视频；Enter 换行，Ctrl+Enter 解析，页面最多保留 50 项。
 3. 如需账号权限下的更多可用画质，可在“账号”页使用应用内二维码扫码登录。
 4. 选择 MP4 或 MP3、分 P、画质和目录后“加入队列”。多个视频可勾选后“添加所选 N 项”；画质不可用、未选分 P 或缺少目录会在提交前标出。点击“配置”修改单项，窄窗口完成后返回列表。
@@ -169,10 +169,10 @@ dotnet run --project BiliDownloader.WinUI.Tests
 
 # 构建自包含目录与自解压 EXE 候选包
 .\build.ps1 -Clean
-.\tools\package_smoke.ps1 -Executable .\dist\BiliDownloader.v3.10.win-x64\BiliDownloader.v3.10.exe
+.\tools\package_smoke.ps1 -Executable .\dist\BiliDownloader.v3.11.win-x64\BiliDownloader.v3.11.exe
 ```
 
-当前源码构建输出为 `dist\BiliDownloader.v3.10.win-x64\` 与同名自解压 EXE；未提交构建会保留 dirty 标记。`build.ps1` 重新创建 `build\.venv`，使用哈希锁与 NuGet locked restore。`python -m app.main` 是兼容后端入口，UI 入口已迁移至 WinUI 工程。
+当前源码构建输出为 `dist\BiliDownloader.v3.11.win-x64\` 与同名自解压 EXE；未提交构建会保留 dirty 标记。`build.ps1` 重新创建 `build\.venv`，使用哈希锁与 NuGet locked restore。`python -m app.main` 是兼容后端入口，UI 入口已迁移至 WinUI 工程。
 
 PR/main CI 执行 Python 回归、WinUI 编译和 C# 管道测试，纯 Markdown 变更跳过。正式打包集中在 Release，校验前后端版本、原生启动、包内容及联合 SBOM，再生成摘要和来源证明。真实扫码、下载、DPI、读屏和窗口交互的外部验收单独记录。详见 [发布检查清单](./RELEASE_CHECKLIST.md)。
 

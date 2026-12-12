@@ -70,7 +70,9 @@ internal static class NativeWindowCapture
         var file = await StorageFile.GetFileFromPathAsync(path);
         using var stream = await file.OpenAsync(FileAccessMode.ReadWrite);
         var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
-        encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore,
+        // Mica is composed outside XAML. Keep its pixels transparent instead of
+        // baking black into the navigation pane and translucent card surfaces.
+        encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied,
             (uint)target.PixelWidth, (uint)target.PixelHeight, 96, 96, data);
         await encoder.FlushAsync();
     }

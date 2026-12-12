@@ -30,6 +30,7 @@ public sealed partial class MainWindow : Microsoft.UI.Xaml.Window
         App.Session.Dispatcher = DispatcherQueue;
         theme = new ThemeService(Root);
         App.Session.ThemeRequested += theme.Apply;
+        App.Session.SettingsRequested += () => Navigation.SelectedItem = Navigation.SettingsItem;
         App.Session.TasksRequested += () => Navigation.SelectedItem = Navigation.MenuItems.OfType<NavigationViewItem>().First(i => (string)i.Tag == "tasks");
         shutdown = new ShutdownCoordinator(this, App.Session);
         Closed += (_, _) => { App.Session.ThemeRequested -= theme.Apply; theme.Dispose(); };

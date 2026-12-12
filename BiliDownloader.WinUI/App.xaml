@@ -6,15 +6,36 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="PrimaryActionStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="MinHeight" Value="38"/>
+                <Setter Property="MinWidth" Value="112"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="18,8"/>
+            </Style>
+            <Style x:Key="SectionIconStyle" TargetType="FontIcon">
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+            </Style>
+            <Style x:Key="IconWellStyle" TargetType="Grid">
+                <Setter Property="Width" Value="38"/>
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}"/>
+                <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
+            </Style>
+            <Style x:Key="RowDividerStyle" TargetType="Border">
+                <Setter Property="Height" Value="1"/>
+                <Setter Property="Background" Value="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+            </Style>
             <Style x:Key="PageContentStyle" TargetType="StackPanel">
-                <Setter Property="Spacing" Value="24"/>
-                <Setter Property="Padding" Value="24"/>
+                <Setter Property="Spacing" Value="16"/>
+                <Setter Property="Padding" Value="32,24,32,32"/>
                 <Setter Property="MaxWidth" Value="960"/>
                 <Setter Property="HorizontalAlignment" Value="Stretch"/>
             </Style>
             <Style x:Key="SurfaceCardStyle" TargetType="Border">
                 <Setter Property="Padding" Value="20"/>
-                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}"/>
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
                 <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
                 <Setter Property="BorderThickness" Value="1"/>
@@ -30,6 +51,7 @@
             <Style x:Key="SectionHeadingStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
                 <Setter Property="TextWrapping" Value="Wrap"/>
                 <Setter Property="AutomationProperties.HeadingLevel" Value="Level2"/>
+                <Setter Property="FontSize" Value="16"/>
             </Style>
         </ResourceDictionary>
     </Application.Resources>

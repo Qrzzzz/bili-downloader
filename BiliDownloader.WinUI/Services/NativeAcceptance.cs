@@ -75,8 +75,7 @@ public static class NativeAcceptance
             int windows = NativeWindowCapture.VisibleWindowCount();
             Check(windows == 1, name + "/single_native_window");
             await NativeWindowCapture.CaptureAsync(window, Path.Combine(output, name + ".png"));
-            if (name.StartsWith("batch-", StringComparison.Ordinal))
-                await NativeWindowCapture.CaptureContentAsync(root, Path.Combine(output, name + "-content.png"));
+            await NativeWindowCapture.CaptureContentAsync(root, Path.Combine(output, name + "-content.png"));
             snapshots.Add(new { name, fixture, theme = root.ActualTheme.ToString(), width = root.ActualWidth, height = root.ActualHeight, visible_window_count = windows, controls = items });
             controls.AddRange(items);
         }
@@ -139,8 +138,11 @@ public static class NativeAcceptance
         await Snapshot("input-error", false);
         model.Input = "";
         session.Shell.Notify("原生验收：跨页状态保留");
-        navigation.SelectedItem = navigation.SettingsItem;
+        var editPreferences = Elements(frame).OfType<HyperlinkButton>().Single(b => AutomationProperties.GetAutomationId(b) == "EditPreferences");
+        var settingsPeer = new HyperlinkButtonAutomationPeer(editPreferences);
+        ((IInvokeProvider)settingsPeer.GetPattern(PatternInterface.Invoke)).Invoke();
         await Task.Delay(250);
+        Check(frame.Content is Views.SettingsPage, "native_preferences_link_opens_settings");
         string? settingsPage = frame.Content?.GetType().FullName;
         session.Settings.DownloadDirectory = Path.Combine(output, "draft-downloads");
         session.Settings.ThemeIndex = 2;
@@ -282,6 +284,8 @@ public static class NativeAcceptance
         await Task.Delay(300);
         model.ApplyVideo(video);
         ScrollTop();
+        Check(model.WelcomeVisibility == Visibility.Collapsed && model.FooterVisibility == Visibility.Visible,
+            "native_editor_replaces_preferences_preview");
         await Snapshot("parsed-light", true);
         var partsExpander = Elements(frame).OfType<Expander>().First(e => e.Header as string == model.SelectionSummary);
         partsExpander.IsExpanded = true;
@@ -302,6 +306,11 @@ public static class NativeAcceptance
         string narrowNavigationMode = navigation.DisplayMode.ToString();
         ScrollTop();
         await Snapshot("parsed-narrow", true);
+        var partsActions = Elements(frame).OfType<Button>().Single(b => b.Content as string == "清空选择");
+        var editor = Elements(frame).OfType<ScrollViewer>().Single(v => v.Name == "EditorScroll");
+        var partsActionsY = partsActions.TransformToVisual(editor).TransformPoint(default).Y;
+        Check(partsActionsY >= 0 && partsActionsY + partsActions.ActualHeight <= editor.ActualHeight + 1,
+            "native_narrow_parts_actions_fit_editor");
         var pinnedSubmit = Elements(frame).First(e => AutomationProperties.GetAutomationId(e) == "DownloadButton");
         var pinnedPoint = pinnedSubmit.TransformToVisual(root).TransformPoint(new Windows.Foundation.Point());
         Check(pinnedPoint.Y >= 0 && pinnedPoint.Y + pinnedSubmit.ActualHeight <= root.ActualHeight, "native_single_submit_stays_in_narrow_viewport");
@@ -394,14 +403,16 @@ public static class NativeAcceptance
             root.RequestedTheme = ElementTheme.Dark;
             window.AppWindow.Resize(new Windows.Graphics.SizeInt32((int)(640 * root.XamlRoot.RasterizationScale), (int)(480 * root.XamlRoot.RasterizationScale)));
             await Snapshot("tasks-parallel-narrow-dark", true);
-            fixtureQueue.FilterIndex = 3;
+            var filter = Elements(frame).OfType<SelectorBar>().Single(e => e.Name == "TaskFilter");
+            filter.SelectedItem = filter.Items[3];
+            Check(fixtureQueue.FilterIndex == 3, "native_filter_selection_updates_queue");
             Check(fixtureQueue.Items.Count == 0, "native_task_filter_empty_state");
             await Snapshot("tasks-empty-filter-narrow", true);
             Check(taskNavigation.InfoBadge.Value == 3, "native_queue_badge_independent_of_visible_filter");
             fixtureQueue.Apply(new TaskSnapshot(false, 2, [taskA with { State = "completed", Revision = 2 }], 2));
             await Snapshot("tasks-empty-filter-with-completed-record", true);
             Check(fixtureQueue.ClearVisibility == Visibility.Visible && fixtureQueue.EmptyVisibility == Visibility.Visible, "native_completed_cleanup_and_empty_filter_coexist");
-            fixtureQueue.FilterIndex = 0;
+            filter.SelectedItem = filter.Items[0];
             var completedRow = fixtureQueue.Items.Single();
             Check(completedRow.MetricsVisibility == Visibility.Collapsed && completedRow.CancelVisibility == Visibility.Collapsed && completedRow.ReorderVisibility == Visibility.Collapsed,
                 "native_completed_task_hides_inapplicable_controls");

@@ -36,6 +36,12 @@ public sealed class DownloadViewModel(ApplicationSession session) : ViewModelBas
     public bool EditingBatch { get => editingBatch; set { if (Set(ref editingBatch, value)) { UpdateEditingMarker(); Refresh(); } } }
     public bool WideLayout { get => wideLayout; set { if (Set(ref wideLayout, value)) { UpdateEditingMarker(); Refresh(); } } }
     private void UpdateEditingMarker() { foreach (var row in BatchItems) row.IsEditing = row == activeBatch && (EditingBatch || WideLayout); }
+    public Visibility WelcomeVisibility => BatchItems.Count == 0 && video is null && !showResult && !IsLocalTask && !adding
+        ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility FooterVisibility => SingleSubmitVisibility == Visibility.Visible || IsBatch || LogsVisibility == Visibility.Visible
+        ? Visibility.Visible : Visibility.Collapsed;
+    public string FormatPreview => ModeIndex == 1 ? "MP3 · 192 kbps"
+        : preferredHeight is { } h ? $"MP4 · {h}p" : "MP4 · 最高可用画质";
     public string InputHeading => BatchItems.Count == 0 && video is null ? "添加视频链接" : "继续添加链接";
     public Visibility BatchListVisibility => IsBatch && (WideLayout || !EditingBatch) ? Visibility.Visible : Visibility.Collapsed;
     public Visibility EditorVisibility => (!IsBatch || WideLayout || EditingBatch) && VideoVisibility == Visibility.Visible ? Visibility.Visible : Visibility.Collapsed;
@@ -138,7 +144,7 @@ public sealed class DownloadViewModel(ApplicationSession session) : ViewModelBas
     public string SelectionSummary => $"选择分 P · 已选 {SelectedParts.Count} / {Parts.Count}";
     public string AccessHint => CredentialIndex == 0 ? session.Account.HasCredentials
         ? "使用账号当前可用的画质与访问权限。" : "请先在“账号”页扫码登录，或选择匿名访问。"
-        : "无需登录；可用画质以平台实际返回为准。";
+        : "无需登录，可用画质由平台决定。";
     public BitmapImage? Thumbnail { get => thumbnail; private set { if (Set(ref thumbnail, value)) Refresh(); } }
     public double Percent { get; private set; }
     public string Metrics { get; private set; } = "";

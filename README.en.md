@@ -1,4 +1,4 @@
-> **3.10** simplifies adding downloads: one parsing entry, append without losing drafts, batch selection, undo removal, and per-item parse retry. It also provides a Chinese GUI self-extracting EXE. See [3.10 release notes](docs/releases/v3.10.md).
+> **3.11** refreshes the native Fluent UI with a paste button, download preference preview, task filters and compact layouts. See [3.11 release notes](docs/releases/v3.11.md).
 
 <div align="center">
 
@@ -17,7 +17,7 @@
 <p>
   <strong>Navigation</strong><br/>
   <a href="https://github.com/Qrzzzz/bili-downloader/releases/latest">Download</a> ·
-  <a href="./docs/releases/v3.10.md">v3.10 Release Notes</a> ·
+  <a href="./docs/releases/v3.11.md">v3.11 Release Notes</a> ·
   <a href="#features">Features</a> ·
   <a href="./docs/architecture/v2.5-winui.md">Architecture</a> ·
   <a href="./SECURITY.md">Security</a> ·
@@ -51,25 +51,25 @@ Download the latest stable release from [GitHub Releases](https://github.com/Qrz
 
 This version provides an EXE application package, plus an SBOM and SHA-256 checksums.
 
-**v3.10** provides one-time portable extraction. Open the outer EXE, choose a directory, extract, then run the application inside the resulting folder. See the [release notes](./docs/releases/v3.10.md). The 3.10 asset names are:
+**v3.11** provides one-time portable extraction. Open the outer EXE, choose a directory, extract, then run the application inside the resulting folder. See the [release notes](./docs/releases/v3.11.md). The 3.11 asset names are:
 
 | File                              | Purpose                                 |
 | --------------------------------- | --------------------------------------- |
-| `BiliDownloader.v3.10.win-x64.exe` | Recommended self-extracting package      |
-| `BiliDownloader.v3.10.sbom.json`   | Software bill of materials              |
+| `BiliDownloader.v3.11.win-x64.exe` | Recommended self-extracting package      |
+| `BiliDownloader.v3.11.sbom.json`   | Software bill of materials              |
 | `SHA256SUMS`                      | SHA-256 checksums for release artifacts |
 
 ### Installation
 
-1. Download `BiliDownloader.v3.10.win-x64.exe`.
-2. Run the outer EXE and extract into a fresh writable directory. Open the resulting folder and run `BiliDownloader.v3.10.exe`; the extractor does not automatically launch the app.
+1. Download `BiliDownloader.v3.11.win-x64.exe`.
+2. Run the outer EXE and extract into a fresh writable directory. Open the resulting folder and run `BiliDownloader.v3.11.exe`; the extractor does not automatically launch the app.
 3. Keep the main executable, backend executable, and runtime files in their original directory structure.
 4. Configure FFmpeg as described below.
 
 5. Run:
 
 ```text
-BiliDownloader.v3.10.exe
+BiliDownloader.v3.11.exe
 ```
 
 Keep the old version until the new one works. Do not overwrite a running copy. User-provided FFmpeg is not copied automatically. Cancellation or extraction errors can leave partial files: retry in a fresh empty directory. Settings, credentials, task records, and downloads keep their existing storage locations.
@@ -83,7 +83,7 @@ Bili Downloader Lite **does not download, install, or bundle FFmpeg**.
 Obtain `ffmpeg.exe` yourself from a lawful and trusted source, then either place it at:
 
 ```text
-BiliDownloader.v3.10.exe
+BiliDownloader.v3.11.exe
 tools/
 └── ffmpeg.exe
 ```
@@ -437,7 +437,7 @@ from the application directory. It does not search the system `PATH` for an arbi
 
 | Document                                                | Contents                                             |
 | ------------------------------------------------------- | ---------------------------------------------------- |
-| [v3.10 Release Notes](./docs/releases/v3.10.md)           | Current release changes                              |
+| [v3.11 Release Notes](./docs/releases/v3.11.md)           | Current release changes                              |
 | [WinUI Architecture](./docs/architecture/v2.5-winui.md) | Native Windows architecture and migration boundary   |
 | [IPC v1](./docs/architecture/ipc-v1.md)                 | WinUI ↔ Python protocol                              |
 | [Security Policy](./SECURITY.md)                        | Credentials, sensitive data, vulnerability reporting |
@@ -540,7 +540,7 @@ The current build output is written to:
 
 ```text
 dist\
-└── BiliDownloader.v3.10.win-x64\
+└── BiliDownloader.v3.11.win-x64\
 ```
 
 with a corresponding self-extracting EXE candidate.
@@ -549,7 +549,7 @@ Run the packaged smoke test with:
 
 ```powershell
 .\tools\package_smoke.ps1 `
-  -Executable .\dist\BiliDownloader.v3.10.win-x64\BiliDownloader.v3.10.exe
+  -Executable .\dist\BiliDownloader.v3.11.win-x64\BiliDownloader.v3.11.exe
 ```
 
 PR / main CI runs Python regression tests, WinUI compilation, and C# pipeline tests.

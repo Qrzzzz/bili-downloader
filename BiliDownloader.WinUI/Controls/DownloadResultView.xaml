@@ -3,7 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Border Style="{StaticResource SurfaceCardStyle}">
         <StackPanel Spacing="12">
-            <TextBlock x:Name="ResultHeading" Text="{Binding ResultSummary}" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid Style="{StaticResource IconWellStyle}"><FontIcon Glyph="&#xE9D5;" Style="{StaticResource SectionIconStyle}"/></Grid>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" x:Name="ResultHeading" Text="{Binding ResultSummary}" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </Grid>
+            <Border Style="{StaticResource RowDividerStyle}"/>
             <ListView ItemsSource="{Binding Results}" SelectionMode="None" Visibility="{Binding DetailVisibility}" MaxHeight="260" AutomationProperties.Name="逐分 P 下载结果">
                 <ListView.ItemTemplate>
                     <DataTemplate>
@@ -27,7 +32,7 @@
             </StackPanel>
             <Button Content="打开目录" Click="OpenFolder_Click" Visibility="{Binding EmptyOutputFolderVisibility}" IsEnabled="{Binding CanOpenFolder}"/>
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <Button Content="重试失败项" Click="Retry_Click" Style="{StaticResource AccentButtonStyle}" Visibility="{Binding RetryVisibility}" IsEnabled="{Binding CanRetry}" AutomationProperties.AutomationId="RetryButton"/>
+                <Button Content="重试失败项" Click="Retry_Click" Style="{StaticResource PrimaryActionStyle}" Visibility="{Binding RetryVisibility}" IsEnabled="{Binding CanRetry}" AutomationProperties.AutomationId="RetryButton"/>
                 <Button Content="返回下载设置" Click="Collapse_Click" IsEnabled="{Binding CanChoose}"/>
             </StackPanel>
         </StackPanel>

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.11] - 2026-12-12
+
+- Redesigned the native Fluent UI for adding downloads, managing tasks, signing in and editing settings.
+- Added a paste button, download preference preview, direct queue filters and a pinned settings save action.
+- Improved compact layouts and added native regression coverage for navigation, filters and part selection.
+
 ## [3.10] - 2026-10-27
 
 - 添加下载页统一解析入口，支持 Enter 换行、Ctrl+Enter 解析；解析后收起来源区，提交按钮固定在底部。宽窗口并列显示批量列表与编辑区，窄窗口在列表和单项配置间切换。
